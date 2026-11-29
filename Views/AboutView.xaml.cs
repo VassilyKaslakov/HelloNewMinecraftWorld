@@ -16,7 +16,7 @@ public partial class AboutView : UserControl
 
     public void Reload()
     {
-        string version = "0.9.1", build = "261101";
+        string version = "0.9.2", build = "261129";
         try
         {
             var attr = (System.Reflection.AssemblyInformationalVersionAttribute)Attribute.GetCustomAttribute(
