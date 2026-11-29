@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using System.Windows;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
@@ -39,6 +40,30 @@ public partial class MainWindow : Window
         TxtBrand.Text = st.Config.LauncherName;
 
         ShowHome();
+        Loaded += MainWindow_Loaded;
+    }
+
+    /// <summary>启动时静默检查更新；有新版且用户同意后到设置页下载替换。</summary>
+    private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
+    {
+        Loaded -= MainWindow_Loaded;
+        if (!AppState.Current.Config.AutoCheckUpdate || !UpdateService.CanSelfUpdate) return;
+        try
+        {
+            var rel = await UpdateService.CheckAsync(CancellationToken.None);
+            if (rel == null) return;
+            var answer = MessageBox.Show(this,
+                "发现新版本 " + rel.Tag + "（当前 v" + UpdateService.CurrentVersion.ToString(3) + "）。\n\n" +
+                "是否现在更新？更新会下载新的 exe、自动替换并重启启动器。",
+                "启动器更新", MessageBoxButton.YesNo, MessageBoxImage.Information);
+            if (answer != MessageBoxResult.Yes) return;
+            NavSettings.IsChecked = true;
+            _settings?.BeginUpdate(rel);
+        }
+        catch
+        {
+            // 网络不可用等情况静默跳过，不打扰启动
+        }
     }
 
     public void Status(string text) { }

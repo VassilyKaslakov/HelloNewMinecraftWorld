@@ -16,6 +16,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Resource Include="Assets/app.ico" />
+    <Resource Include="Assets/classic-wallpaper.png" />
     <Compile Remove="installer\**" />
     <Page Remove="installer\**" />
     <None Remove="installer\**" />

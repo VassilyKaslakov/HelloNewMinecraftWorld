@@ -41,6 +41,9 @@ public sealed class AppConfig
     public bool HideOnLaunch { get; set; }
     public bool CloseOnGameExit { get; set; }
 
+    // 更新
+    public bool AutoCheckUpdate { get; set; } = true;
+
     // 正版登录
     public string MsClientId { get; set; } = "";
     public string MsRefreshToken { get; set; } = "";

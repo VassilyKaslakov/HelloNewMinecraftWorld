@@ -26,6 +26,8 @@ public partial class App : Application
     {
         DispatcherUnhandledException += (_, args) => { CrashLog(args.Exception); };
         AppDomain.CurrentDomain.UnhandledException += (_, args) => { CrashLog(args.ExceptionObject); };
+        // 上次自更新留下的 .old / 残包，此刻旧进程已退出，可以清掉
+        Hnmw.Core.UpdateService.Cleanup();
         // 自检：EasyTier 内嵌包能否释放 + 便携目录是否可用（不显示界面）
         if (e.Args.Length > 0 && string.Equals(e.Args[0], "--selftest", StringComparison.OrdinalIgnoreCase))
         {

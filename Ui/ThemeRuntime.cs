@@ -58,8 +58,15 @@ public static class ThemeRuntime
             }
             else
             {
-                brush.ImageSource = null;
-                layer.Opacity = 0;
+                // 没选自定义背景时用内置的像素风「经典 MC」壁纸；把不透明度拉到 0 即可隐藏
+                var bmp = new BitmapImage();
+                bmp.BeginInit();
+                bmp.CacheOption = BitmapCacheOption.OnLoad;
+                bmp.UriSource = new Uri("pack://application:,,,/Assets/classic-wallpaper.png", UriKind.Absolute);
+                bmp.EndInit();
+                bmp.Freeze();
+                brush.ImageSource = bmp;
+                layer.Opacity = Math.Clamp(cfg.BackgroundOpacity, 0, 100) / 100.0;
             }
         }
         catch

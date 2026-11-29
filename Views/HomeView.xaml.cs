@@ -161,6 +161,57 @@ public partial class HomeView : UserControl
         catch (Exception ex) { AppendLog("[错误] " + ex.Message); }
     }
 
+    private void ForceKill_Click(object sender, RoutedEventArgs e)
+    {
+        var answer = MessageBox.Show(_owner,
+            "强制结束所有正在运行的 Minecraft 进程？\n未保存的游戏进度会丢失。",
+            "强制关闭游戏", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+        if (answer != MessageBoxResult.Yes) return;
+
+        int killed = 0;
+        try
+        {
+            if (_proc != null && !_proc.HasExited)
+            {
+                _proc.Kill(true);
+                killed++;
+            }
+        }
+        catch { }
+
+        // 启动器重启后 _proc 就丢了，所以再按窗口标题兜底扫一遍 java 进程
+        foreach (var name in new[] { "javaw", "java" })
+        {
+            Process[] list;
+            try { list = Process.GetProcessesByName(name); }
+            catch { continue; }
+            foreach (var p in list)
+            {
+                try
+                {
+                    if (p.HasExited) continue;
+                    string title = p.MainWindowTitle ?? "";
+                    if (title.IndexOf("Minecraft", StringComparison.OrdinalIgnoreCase) < 0) continue;
+                    p.Kill(true);
+                    killed++;
+                }
+                catch { }
+                finally { p.Dispose(); }
+            }
+        }
+
+        if (killed > 0)
+        {
+            AppendLog("[信息] 强制结束了 " + killed + " 个 Minecraft 进程");
+            _owner.Status("已强制关闭游戏");
+        }
+        else
+        {
+            AppendLog("[信息] 没有找到正在运行的 Minecraft 进程");
+            _owner.Status("没有运行中的游戏进程");
+        }
+    }
+
     private void ClearLog_Click(object sender, RoutedEventArgs e) => TxtLog.Clear();
 
     private void AppendLog(string line)
