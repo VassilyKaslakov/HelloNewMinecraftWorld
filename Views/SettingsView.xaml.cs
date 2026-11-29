@@ -21,12 +21,16 @@ public partial class SettingsView : UserControl
 
     public SettingsView(MainWindow owner)
     {
+        // XAML 初始化时 Slider 会因 Minimum->Value 强制赋值触发 ValueChanged，
+        // 那时 _autoSave 还没建，必须先挡住自动保存
+        _loading = true;
         InitializeComponent();
         _owner = owner;
 
         // 文本框改动后停手 600ms 再落盘，避免每敲一个字就写一次 config.json
         _autoSave = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(600) };
         _autoSave.Tick += (_, _) => { _autoSave.Stop(); ApplyAndSave(); };
+        _loading = false;
     }
 
     public void ReloadFromState()
@@ -118,7 +122,7 @@ public partial class SettingsView : UserControl
     /// <summary>文本框/滑杆：停手 600ms 再存，避免敲一个字写一次。</summary>
     private void QueueAutoSave()
     {
-        if (_loading) return;
+        if (_loading || _autoSave == null) return;
         _autoSave.Stop();
         _autoSave.Start();
     }
