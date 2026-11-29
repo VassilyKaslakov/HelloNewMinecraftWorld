@@ -16,7 +16,8 @@
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBox x:Name="TxtGameDir" Style="{StaticResource Field}" Height="34" />
+                        <TextBox x:Name="TxtGameDir" Style="{StaticResource Field}" Height="34"
+                                 TextChanged="Field_TextChanged" />
                         <Button Grid.Column="1" Style="{StaticResource Ghost}" Content="浏览" Height="34"
                                 Margin="8,0,0,0" Click="BrowseGameDir_Click" />
                         <Button Grid.Column="2" Style="{StaticResource Ghost}" Content="打开" Height="34"
@@ -30,7 +31,8 @@
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBox x:Name="TxtJava" Style="{StaticResource Field}" Height="34" />
+                        <TextBox x:Name="TxtJava" Style="{StaticResource Field}" Height="34"
+                                 TextChanged="Field_TextChanged" />
                         <Button Grid.Column="1" Style="{StaticResource Ghost}" Content="浏览" Height="34"
                                 Margin="8,0,0,0" Click="BrowseJava_Click" />
                         <Button Grid.Column="2" Style="{StaticResource Ghost}" Content="重新检测" Height="34"
@@ -60,7 +62,8 @@
                             IsSnapToTickEnabled="True" ValueChanged="Mem_Changed" />
 
                     <TextBlock Text="下载源" Style="{StaticResource Dim}" Margin="0,14,0,6" />
-                    <ComboBox x:Name="CmbSource" Style="{StaticResource DarkCombo}" Width="330" HorizontalAlignment="Left">
+                    <ComboBox x:Name="CmbSource" Style="{StaticResource DarkCombo}" Width="330" HorizontalAlignment="Left"
+                              SelectionChanged="Source_Changed">
                         <ComboBoxItem Content="BMCLAPI 镜像（bmclapi2.bangbang93.com）" Tag="bmclapi" />
                         <ComboBoxItem Content="官方源（piston-meta.mojang.com）" Tag="official" />
                     </ComboBox>
@@ -71,10 +74,11 @@
                 <StackPanel>
                     <TextBlock Text="其他设置" Style="{StaticResource H2}" />
                     <TextBlock Text="额外 JVM 参数（空格分隔，会追加到启动命令）" Style="{StaticResource Dim}" Margin="0,14,0,6" />
-                    <TextBox x:Name="TxtJvmArgs" Style="{StaticResource Field}" Height="34" />
-                    <CheckBox x:Name="ChkHide" Content="启动游戏后把启动器最小化" Margin="0,14,0,0"
+                    <TextBox x:Name="TxtJvmArgs" Style="{StaticResource Field}" Height="34"
+                             TextChanged="Field_TextChanged" />
+                    <CheckBox x:Name="ChkHide" Content="启动游戏后把启动器最小化" Margin="0,14,0,0" Click="Check_Changed"
                               Foreground="{DynamicResource B.Text}" FontFamily="{StaticResource F.Main}" />
-                    <CheckBox x:Name="ChkClose" Content="游戏退出后关闭启动器" Margin="0,8,0,0"
+                    <CheckBox x:Name="ChkClose" Content="游戏退出后关闭启动器" Margin="0,8,0,0" Click="Check_Changed"
                               Foreground="{DynamicResource B.Text}" FontFamily="{StaticResource F.Main}" />
                 </StackPanel>
             </Border>
@@ -86,7 +90,7 @@
                     <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
                         <Button x:Name="BtnCheckUpdate" Style="{StaticResource Ghost}" Content="检查更新"
                                 Height="34" Click="CheckUpdate_Click" />
-                        <CheckBox x:Name="ChkAutoUpdate" Content="启动时自动检查更新" Margin="14,0,0,0"
+                        <CheckBox x:Name="ChkAutoUpdate" Content="启动时自动检查更新" Margin="14,0,0,0" Click="Check_Changed"
                                   VerticalAlignment="Center" Foreground="{DynamicResource B.Text}"
                                   FontFamily="{StaticResource F.Main}" />
                     </StackPanel>
@@ -98,9 +102,9 @@
             </Border>
 
             <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
-                <Button Style="{StaticResource Primary}" Content="保存设置" Width="140" Click="Save_Click" />
-                <Button Style="{StaticResource Ghost}" Content="打开配置目录" Height="40" Margin="10,0,0,0" Click="OpenConfig_Click" />
+                <Button Style="{StaticResource Ghost}" Content="打开配置目录" Height="40" Click="OpenConfig_Click" />
                 <Button Style="{StaticResource Ghost}" Content="重新扫描版本" Height="40" Margin="10,0,0,0" Click="Rescan_Click" />
+                <TextBlock Text="改动会自动保存" Style="{StaticResource Dim}" VerticalAlignment="Center" Margin="14,0,0,0" />
             </StackPanel>
 
             <TextBlock x:Name="TxtInfo" Style="{StaticResource Dim}" Margin="0,12,0,0" />

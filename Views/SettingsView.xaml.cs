@@ -6,6 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Threading;
 using Hnmw.Core;
 using Microsoft.Win32;
 
@@ -14,6 +15,7 @@ namespace Hnmw.Views;
 public partial class SettingsView : UserControl
 {
     private readonly MainWindow _owner;
+    private readonly DispatcherTimer _autoSave;
     private bool _loading;
     private bool _updateBusy;
 
@@ -21,6 +23,10 @@ public partial class SettingsView : UserControl
     {
         InitializeComponent();
         _owner = owner;
+
+        // 文本框改动后停手 600ms 再落盘，避免每敲一个字就写一次 config.json
+        _autoSave = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(600) };
+        _autoSave.Tick += (_, _) => { _autoSave.Stop(); ApplyAndSave(); };
     }
 
     public void ReloadFromState()
@@ -86,12 +92,53 @@ public partial class SettingsView : UserControl
     {
         if (RunMem == null) return;
         RunMem.Text = ((int)SldMem.Value) + " MB";
+        QueueAutoSave();
     }
 
-    private void Save_Click(object sender, RoutedEventArgs e)
+    // ---------- 自动保存（没有保存按钮，任何改动都落盘） ----------
+
+    private void Field_TextChanged(object sender, TextChangedEventArgs e)
     {
+        if (_loading) return;
+        QueueAutoSave();
+    }
+
+    private void Source_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (_loading) return;
+        SaveNow();
+    }
+
+    private void Check_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_loading) return;
+        SaveNow();
+    }
+
+    /// <summary>文本框/滑杆：停手 600ms 再存，避免敲一个字写一次。</summary>
+    private void QueueAutoSave()
+    {
+        if (_loading) return;
+        _autoSave.Stop();
+        _autoSave.Start();
+    }
+
+    private void SaveNow()
+    {
+        _autoSave.Stop();
+        ApplyAndSave();
+    }
+
+    private void ApplyAndSave()
+    {
+        if (_loading) return;
         var st = AppState.Current;
-        st.Config.GameDir = TxtGameDir.Text.Trim();
+
+        string newGameDir = TxtGameDir.Text.Trim();
+        if (newGameDir.Length == 0) newGameDir = st.Config.GameDir; // 删空时先保留旧值，等用户重新填
+        bool gameDirChanged = !string.Equals(newGameDir, st.Config.GameDir, StringComparison.OrdinalIgnoreCase);
+
+        st.Config.GameDir = newGameDir;
         st.Config.JavaPath = TxtJava.Text.Trim();
         st.Config.MemoryMb = (int)SldMem.Value;
         st.Config.DownloadSource = (CmbSource.SelectedItem as ComboBoxItem)?.Tag as string ?? "bmclapi";
@@ -101,12 +148,9 @@ public partial class SettingsView : UserControl
         st.Config.AutoCheckUpdate = ChkAutoUpdate.IsChecked == true;
         st.Config.Save();
 
-        st.Reload();
-        st.Save();
+        if (gameDirChanged) st.Reload(); // 只有游戏目录变了才重扫版本，避免拖慢保存
         _owner.RefreshFooter();
-        ReloadFromState();
-        TxtInfo.Text = "已保存 · " + st.Versions.Count + " 个版本 · " + st.Javas.Count + " 个 Java";
-        _owner.Status("设置已保存");
+        TxtInfo.Text = $"已自动保存 · {st.Versions.Count} 个版本 · {st.Javas.Count} 个 Java · 配置目录 " + ConfigDir;
     }
 
     private void OpenConfig_Click(object sender, RoutedEventArgs e)
