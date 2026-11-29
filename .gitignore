@@ -1,0 +1,10 @@
+bin/
+obj/
+*.user
+*.suo
+.vs/
+desktop.ini
+HNMW-Setup.exe
+HelloNewMinecraftWorld.exe
+installer/payload.zip
+installer/installer/

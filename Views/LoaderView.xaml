@@ -1,0 +1,71 @@
+<UserControl x:Class="Hnmw.Views.LoaderView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="26,20,26,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="安装加载器" Style="{StaticResource H1}" />
+            <TextBlock Text="下载官方安装器 jar，再用 Java 执行（与 PCL 相同做法）；装完回启动页即可选新版本" Style="{StaticResource Dim}" Margin="0,4,0,0" />
+        </StackPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,18,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                    <TextBlock Text="加载器类型" Style="{StaticResource Dim}" Margin="0,0,0,6" />
+                    <ComboBox x:Name="CmbKind" Style="{StaticResource DarkCombo}">
+                        <ComboBoxItem Content="Forge" Tag="forge" IsSelected="True" />
+                        <ComboBoxItem Content="Fabric" Tag="fabric" />
+                        <ComboBoxItem Content="NeoForge" Tag="neoforge" />
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="0,0,14,0">
+                    <TextBlock Text="Minecraft 版本" Style="{StaticResource Dim}" Margin="0,0,0,6" />
+                    <TextBox x:Name="TxtMc" Style="{StaticResource Field}" Height="34" Text="1.21.1" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Margin="0,0,14,0">
+                    <TextBlock Text="加载器版本（留空＝自动取推荐）" Style="{StaticResource Dim}" Margin="0,0,0,6" />
+                    <TextBox x:Name="TxtLoader" Style="{StaticResource Field}" Height="34" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Bottom">
+                    <Button x:Name="BtnAuto" Style="{StaticResource Ghost}" Content="自动填版本" Height="34"
+                            Margin="0,0,8,0" Click="Auto_Click" />
+                    <Button x:Name="BtnInstall" Style="{StaticResource Primary}" Content="开始安装" Height="34"
+                            Width="120" Click="Install_Click" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,14,0,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <TextBlock x:Name="TxtStatus" Text="就绪" Style="{StaticResource H2}" FontSize="13" />
+                    <Button x:Name="BtnCancel" Style="{StaticResource Ghost}" Content="取消" Height="26" Padding="10,0"
+                            HorizontalAlignment="Right" Visibility="Collapsed" Click="Cancel_Click" />
+                </Grid>
+                <TextBox x:Name="TxtLog" Grid.Row="1" Margin="0,10,0,0" IsReadOnly="True" BorderThickness="0"
+                         Background="{DynamicResource B.Input}" Foreground="{DynamicResource B.LogText}" FontFamily="Consolas, Microsoft YaHei UI"
+                         FontSize="11.5" TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto"
+                         HorizontalScrollBarVisibility="Auto" Padding="10" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

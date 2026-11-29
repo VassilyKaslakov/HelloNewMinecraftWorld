@@ -1,0 +1,83 @@
+<UserControl x:Class="Hnmw.Views.MultiplayerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="26,20,26,24">
+            <TextBlock Text="联机" Style="{StaticResource H1}" />
+            <TextBlock Text="组网后不用公网服务器：主机在游戏里「对局域网开放」，朋友用虚拟 IP 加进来"
+                       Style="{StaticResource Dim}" Margin="0,4,0,0" TextWrapping="Wrap" />
+
+            <Border Style="{StaticResource Card}" Margin="0,16,0,0">
+                <StackPanel>
+                    <TextBlock Text="组网（EasyTier）" Style="{StaticResource H2}" />
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" x:Name="TxtRoom" Style="{StaticResource Field}" Height="32" Text="room1" />
+                        <TextBox Grid.Column="1" x:Name="TxtPass" Style="{StaticResource Field}" Height="32"
+                                 Margin="10,0,0,0" Text="123456" />
+                        <Button Grid.Column="2" x:Name="BtnNet" Style="{StaticResource Primary}" Content="开始组网"
+                                Height="32" Padding="16,0" Margin="10,0,0,0" Click="StartNet_Click" />
+                        <Button Grid.Column="3" x:Name="BtnStopNet" Style="{StaticResource Ghost}" Content="停止"
+                                Height="32" Padding="14,0" Margin="8,0,0,0" Click="StopNet_Click" IsEnabled="False" />
+                    </Grid>
+                    <TextBlock x:Name="TxtIp" Style="{StaticResource Dim}" Margin="0,10,0,0"
+                               Text="虚拟 IP：未组网（房间名 / 密码要和队友一致）" />
+                    <TextBox x:Name="TxtNetLog" IsReadOnly="True" BorderThickness="0" Margin="0,10,0,0"
+                             Background="{DynamicResource B.Input}" Foreground="{DynamicResource B.LogText}"
+                             FontFamily="Consolas, Microsoft YaHei UI" FontSize="11"
+                             TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" MaxHeight="110" Padding="8" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                <StackPanel>
+                    <TextBlock Text="服务器直连（1.20+ 启动即进服）" Style="{StaticResource H2}" />
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" x:Name="TxtName" Style="{StaticResource Field}" Height="32" Text="我的服务器" />
+                        <TextBox Grid.Column="1" x:Name="TxtAddress" Style="{StaticResource Field}" Height="32"
+                                 Margin="10,0,0,0" Text="127.0.0.1:25565" />
+                        <Button Grid.Column="2" Style="{StaticResource Primary}" Content="添加" Height="32" Padding="18,0"
+                                Margin="10,0,0,0" Click="Add_Click" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0" Padding="8">
+                <ListBox x:Name="LstServers" Background="Transparent" BorderThickness="0" MaxHeight="260"
+                         ItemContainerStyle="{StaticResource ListItem}" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding Address}" Style="{StaticResource Dim}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <Button Grid.Column="1" Style="{StaticResource Primary}" Content="启动并直连"
+                                        Height="28" Padding="12,0" Margin="0,0,8,0" Tag="{Binding}" Click="Connect_Click" />
+                                <Button Grid.Column="2" Style="{StaticResource Ghost}" Content="删除" Height="28"
+                                        Padding="12,0" Tag="{Binding}" Click="Delete_Click" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+
+            <TextBlock x:Name="TxtStatus" Style="{StaticResource Dim}" Margin="0,10,0,0" Text="就绪" TextWrapping="Wrap" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

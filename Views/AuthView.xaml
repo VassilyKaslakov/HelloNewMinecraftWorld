@@ -1,0 +1,63 @@
+<UserControl x:Class="Hnmw.Views.AuthView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="26,20,26,24">
+            <TextBlock Text="正版登录" Style="{StaticResource H1}" />
+            <TextBlock Text="微软设备码登录（OAuth 2.0 device code）→ Xbox Live → XSTS → Minecraft 服务" Style="{StaticResource Dim}" Margin="0,4,0,0" />
+
+            <Border Style="{StaticResource Card}" Margin="0,18,0,0">
+                <StackPanel>
+                    <TextBlock Text="Azure 应用 Client ID" Style="{StaticResource H2}" />
+                    <TextBlock Text="需要你自己在 Azure 门户注册一个「移动和桌面应用」并允许公共客户端流；PCL 用的是它自己的 ID，不能复用。"
+                               Style="{StaticResource Dim}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="TxtClientId" Style="{StaticResource Field}" Height="34" />
+                        <Button Grid.Column="1" Style="{StaticResource Ghost}" Content="保存 ID" Height="34"
+                                Margin="8,0,0,0" Click="SaveClientId_Click" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                <StackPanel>
+                    <Grid>
+                        <TextBlock x:Name="TxtState" Text="未登录" Style="{StaticResource H2}" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button x:Name="BtnLogin" Style="{StaticResource Primary}" Content="开始登录" Height="32"
+                                    Padding="16,0" Click="Login_Click" />
+                            <Button x:Name="BtnLogout" Style="{StaticResource Ghost}" Content="退出登录" Height="32"
+                                    Margin="8,0,0,0" Click="Logout_Click" Visibility="Collapsed" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Border x:Name="PanCode" Visibility="Collapsed" Background="{DynamicResource B.Input}" CornerRadius="10"
+                            Padding="16" Margin="0,14,0,0">
+                        <StackPanel>
+                            <TextBlock Text="在浏览器打开下面的网址，输入这个代码：" Style="{StaticResource Dim}" />
+                            <TextBlock x:Name="TxtCode" Text="----------" FontSize="26" FontWeight="Bold"
+                                       Foreground="{DynamicResource B.Accent}" Margin="0,8,0,0" />
+                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                <TextBlock x:Name="TxtUrl" Text="" Style="{StaticResource Dim}" VerticalAlignment="Center" />
+                                <Button Style="{StaticResource Ghost}" Content="复制代码" Height="26" Padding="10,0"
+                                        Margin="12,0,0,0" Click="CopyCode_Click" />
+                                <Button Style="{StaticResource Ghost}" Content="复制网址" Height="26" Padding="10,0"
+                                        Margin="8,0,0,0" Click="CopyUrl_Click" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock x:Name="TxtLog" Margin="0,12,0,0" Style="{StaticResource Dim}" TextWrapping="Wrap"
+                               MaxHeight="120" Text="等待开始…" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock x:Name="TxtInfo" Style="{StaticResource Dim}" Margin="0,12,0,0"
+                       Text="登录成功后，启动游戏会用正版账号的 UUID / 令牌（替代离线用户名）。" TextWrapping="Wrap" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
