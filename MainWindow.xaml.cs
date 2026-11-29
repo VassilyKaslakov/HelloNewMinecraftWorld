@@ -133,7 +133,7 @@ public partial class MainWindow : Window
             BgLayer.CornerRadius = new CornerRadius(0);
             Shell.BorderThickness = new Thickness(0);
             ResizeGrip.Visibility = Visibility.Collapsed;
-            if (IcoMax != null) IcoMax.Data = Geometry.Parse("M2.5,0.5 H10 V8 H2.5 Z M0.5,2.5 H8 V10");
+            if (IcoMax != null) IcoMax.Data = Geometry.Parse("M3,1 H9 V7 H3 Z M1,3 H7 V9 H1 Z");
             if (BtnMax != null) BtnMax.ToolTip = "还原";
         }
         else
@@ -147,7 +147,7 @@ public partial class MainWindow : Window
             BgLayer.CornerRadius = new CornerRadius(radius);
             Shell.BorderThickness = new Thickness(1);
             ResizeGrip.Visibility = Visibility.Visible;
-            if (IcoMax != null) IcoMax.Data = Geometry.Parse("M0.5,0.5 H9.5 V9.5 H0.5 Z");
+            if (IcoMax != null) IcoMax.Data = Geometry.Parse("M1,1 H9 V9 H1 Z");
             if (BtnMax != null) BtnMax.ToolTip = "最大化";
         }
     }

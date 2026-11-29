@@ -12,15 +12,9 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
 
-                    <Border Grid.Column="0" Width="72" Height="72" CornerRadius="18" Margin="0,0,18,0">
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                <GradientStop Color="{DynamicResource C.Accent}" Offset="0" />
-                                <GradientStop Color="{DynamicResource C.Accent2}" Offset="1" />
-                            </LinearGradientBrush>
-                        </Border.Background>
-                        <TextBlock Text="H" FontSize="34" FontWeight="Bold" Foreground="#FF06120D"
-                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <Border Grid.Column="0" Width="72" Height="72" CornerRadius="16" Margin="0,0,18,0">
+                        <Image Source="/Assets/app-icon.png" Width="72" Height="72"
+                               RenderOptions.BitmapScalingMode="HighQuality" />
                     </Border>
 
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
